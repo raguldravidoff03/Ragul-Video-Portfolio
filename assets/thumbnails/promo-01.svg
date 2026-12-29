@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="p1-accent" x1="120" y1="90" x2="680" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E58A45" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#E58A45" stop-opacity="0.03"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="#141414"/>
+  <!-- Editorial grid -->
+  <line x1="200" y1="0" x2="200" y2="450" stroke="#929292" stroke-opacity="0.14"/>
+  <line x1="400" y1="0" x2="400" y2="450" stroke="#929292" stroke-opacity="0.14"/>
+  <line x1="600" y1="0" x2="600" y2="450" stroke="#929292" stroke-opacity="0.14"/>
+  <line x1="0" y1="150" x2="800" y2="150" stroke="#929292" stroke-opacity="0.14"/>
+  <line x1="0" y1="300" x2="800" y2="300" stroke="#929292" stroke-opacity="0.14"/>
+  <!-- Commercial stage shape -->
+  <rect x="130" y="92" width="540" height="266" rx="4" fill="url(#p1-accent)" stroke="#E58A45" stroke-opacity="0.45"/>
+  <rect x="210" y="138" width="170" height="174" stroke="#F5F3EF" stroke-opacity="0.55" stroke-width="1.5"/>
+  <rect x="420" y="168" width="170" height="14" fill="#F5F3EF" fill-opacity="0.72"/>
+  <rect x="420" y="198" width="128" height="10" fill="#929292" fill-opacity="0.6"/>
+  <rect x="420" y="220" width="146" height="10" fill="#929292" fill-opacity="0.4"/>
+  <rect x="420" y="258" width="88" height="28" fill="#E58A45"/>
+  <text x="56" y="410" fill="#929292" font-family="monospace" font-size="13" letter-spacing="3">PROMO B-01 // BRAND TEASER</text>
+  <text x="668" y="410" fill="#E58A45" font-family="monospace" font-size="13" letter-spacing="2">00:30</text>
+</svg>

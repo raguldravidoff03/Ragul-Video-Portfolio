@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" fill="none">
+  <defs>
+    <linearGradient id="r1-bg" x1="0" y1="0" x2="600" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#191614"/>
+      <stop offset="100%" stop-color="#0F0F0F"/>
+    </linearGradient>
+    <radialGradient id="r1-glow" cx="50%" cy="38%" r="52%">
+      <stop offset="0%" stop-color="#E58A45" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#111111" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#r1-bg)"/>
+  <rect width="600" height="750" fill="url(#r1-glow)"/>
+  <!-- Vertical 9:16 inner safe guide -->
+  <rect x="64" y="64" width="472" height="622" rx="18" stroke="#929292" stroke-opacity="0.28" stroke-width="1.25"/>
+  <!-- Beat-sync waveform timeline -->
+  <g stroke-linecap="round">
+    <line x1="120" y1="360" x2="120" y2="410" stroke="#929292" stroke-width="4"/>
+    <line x1="152" y1="330" x2="152" y2="440" stroke="#F5F3EF" stroke-width="4"/>
+    <line x1="184" y1="285" x2="184" y2="485" stroke="#E58A45" stroke-width="5"/>
+    <line x1="216" y1="340" x2="216" y2="430" stroke="#F5F3EF" stroke-width="4"/>
+    <line x1="248" y1="250" x2="248" y2="520" stroke="#E58A45" stroke-width="5"/>
+    <line x1="280" y1="315" x2="280" y2="455" stroke="#F5F3EF" stroke-width="4"/>
+    <line x1="312" y1="220" x2="312" y2="550" stroke="#E58A45" stroke-width="6"/>
+    <line x1="344" y1="305" x2="344" y2="465" stroke="#F5F3EF" stroke-width="4"/>
+    <line x1="376" y1="265" x2="376" y2="505" stroke="#E58A45" stroke-width="5"/>
+    <line x1="408" y1="335" x2="408" y2="435" stroke="#F5F3EF" stroke-width="4"/>
+    <line x1="440" y1="295" x2="440" y2="475" stroke="#E58A45" stroke-width="5"/>
+    <line x1="472" y1="355" x2="472" y2="415" stroke="#929292" stroke-width="4"/>
+  </g>
+  <!-- Playhead -->
+  <line x1="312" y1="140" x2="312" y2="610" stroke="#F5F3EF" stroke-opacity="0.7" stroke-width="1.5"/>
+  <polygon points="304,140 320,140 312,154" fill="#E58A45"/>
+  <text x="96" y="114" fill="#E58A45" font-family="monospace" font-size="14" letter-spacing="3">REEL C-01 // 9:16</text>
+  <text x="96" y="654" fill="#929292" font-family="monospace" font-size="14" letter-spacing="3">BEAT SYNC CUT // 60 FPS</text>
+</svg>

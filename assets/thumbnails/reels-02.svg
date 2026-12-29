@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" fill="none">
+  <rect width="600" height="750" fill="#121212"/>
+  <rect x="64" y="64" width="472" height="622" rx="18" stroke="#929292" stroke-opacity="0.25" stroke-width="1.25"/>
+  <!-- Whip-pan / layered transition cards -->
+  <rect x="116" y="190" width="230" height="310" rx="8" fill="#1B1B1B" stroke="#929292" stroke-opacity="0.4"/>
+  <rect x="195" y="230" width="230" height="310" rx="8" fill="#171412" stroke="#E58A45" stroke-opacity="0.78" stroke-width="1.5"/>
+  <rect x="268" y="268" width="216" height="292" rx="8" fill="#1F1A16" stroke="#F5F3EF" stroke-opacity="0.55"/>
+  <!-- Speed-ramp curve -->
+  <path d="M124 510 C220 510 250 280 330 280 C410 280 430 430 480 430" stroke="#E58A45" stroke-width="2.5"/>
+  <circle cx="330" cy="280" r="7" fill="#F5F3EF"/>
+  <circle cx="124" cy="510" r="5" fill="#E58A45"/>
+  <text x="96" y="114" fill="#F5F3EF" font-family="monospace" font-size="14" letter-spacing="3">REEL C-02 // TRANSITIONS</text>
+  <text x="96" y="654" fill="#929292" font-family="monospace" font-size="14" letter-spacing="3">SPEED RAMP // SHORT-FORM</text>
+</svg>

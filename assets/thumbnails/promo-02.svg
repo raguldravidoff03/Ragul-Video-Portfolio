@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <radialGradient id="p2-spot" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#E58A45" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#111111" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="#111111"/>
+  <rect width="800" height="450" fill="url(#p2-spot)"/>
+  <!-- Dynamic kinetic rhythm bars -->
+  <rect x="148" y="182" width="14" height="86" fill="#929292" fill-opacity="0.45"/>
+  <rect x="178" y="148" width="14" height="154" fill="#F5F3EF" fill-opacity="0.55"/>
+  <rect x="208" y="116" width="14" height="218" fill="#E58A45"/>
+  <rect x="238" y="162" width="14" height="126" fill="#F5F3EF" fill-opacity="0.72"/>
+  <rect x="268" y="196" width="14" height="58" fill="#929292" fill-opacity="0.5"/>
+  <!-- Split screen motion cards -->
+  <rect x="348" y="106" width="142" height="238" stroke="#F5F3EF" stroke-opacity="0.42" stroke-width="1.5"/>
+  <rect x="514" y="106" width="142" height="238" stroke="#E58A45" stroke-opacity="0.72" stroke-width="1.5"/>
+  <line x1="348" y1="225" x2="656" y2="225" stroke="#929292" stroke-opacity="0.3" stroke-dasharray="5 5"/>
+  <circle cx="585" cy="225" r="22" fill="#E58A45" fill-opacity="0.88"/>
+  <polygon points="580,216 595,225 580,234" fill="#111111"/>
+  <text x="56" y="410" fill="#929292" font-family="monospace" font-size="13" letter-spacing="3">PROMO B-02 // PRODUCT SPOT</text>
+  <text x="668" y="410" fill="#F5F3EF" font-family="monospace" font-size="13" letter-spacing="2">00:45</text>
+</svg>
