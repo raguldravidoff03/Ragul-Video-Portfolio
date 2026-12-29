@@ -11,26 +11,23 @@ Ragul-Video-Portfolio/
 │   └── style.css
 ├── js/
 │   └── script.js
+├── footages/
+│   ├── cinema/
+│   ├── promotional/
+│   └── reels/
 ├── assets/
 │   ├── docs/
 │   │   └── Ragul_Dravid_S_Resume.pdf
 │   ├── images/
 │   │   └── ragul-portrait.jpg
 │   └── thumbnails/
-│       ├── cinematic-01.svg
-│       ├── cinematic-02.svg
-│       ├── promo-01.svg
-│       ├── promo-02.svg
-│       ├── reels-01.svg
-│       └── reels-02.svg
+│       └── clips/
 └── README.md
 ```
 
 ## Updating Project & Profile Links
 
-Open `js/script.js` and update:
-- `PROJECT_LINKS`: Add full `https://...` URLs for each project ID (`cinematic-01`, `cinematic-02`, `promo-01`, `promo-02`, `reels-01`, `reels-02`). Any entry left as `""` stays in a clear **Coming Soon** state.
-- `LINKEDIN_URL`: Add your LinkedIn profile URL when ready.
+Open `js/script.js` and update `PROJECT_MEDIA` or `LINKEDIN_URL` to add new clips or external links. Clicking any project card opens its video clip inside the on-demand Cinema Player modal.
 
 ## Preview Locally
 

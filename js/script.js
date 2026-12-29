@@ -1,24 +1,86 @@
 /**
- * RAGUL DRAVID S — Portfolio Interactions & Project Link Configuration
- * -------------------------------------------------------------------
- * To publish a real project link, paste its full external URL (YouTube,
- * Vimeo, Instagram, Google Drive, etc.) into PROJECT_LINKS below.
- * Empty strings ("") automatically keep the card in a clear "Coming Soon" state.
+ * RAGUL DRAVID S — Portfolio Interactions, Video Player Modal & Project Config
+ * ---------------------------------------------------------------------------
+ * Clips are loaded on demand inside the Cinema Player Modal when a card is
+ * clicked so the page stays fast with zero autoplaying grid videos.
  */
 
 (function () {
   "use strict";
 
-  const PROJECT_LINKS = {
-    "cinematic-01": "",
-    "cinematic-02": "",
-    "promo-01": "",
-    "promo-02": "",
-    "reels-01": "",
-    "reels-02": ""
+  const PROJECT_MEDIA = {
+    "cinema-01": {
+      videoSrc: "footages/cinema/SaveInta.com_AQNmdHWCxiYaIY3R2EQmNzzqZeWP9OrHx9VFIPrdNmH6fjIo0Sg_Jc7BPEoBT6lTuf1R7uhJQQIcDudpRQUuq7LWlnQJ9ps4C_rktBw.mp4",
+      posterSrc: "assets/thumbnails/clips/cinema-1.jpg",
+      externalUrl: ""
+    },
+    "cinema-02": {
+      videoSrc: "footages/cinema/SaveInta.com_AQOynNp8_JsUSMMU3PgEj8SsNo4JXSDgwUdLRs2mgohMfOr8lYD1PNcQDN5-cs0EJEqbJA67alkTnfYencxzGaoR7h4SJiAD7wti-Ic.mp4",
+      posterSrc: "assets/thumbnails/clips/cinema-2.jpg",
+      externalUrl: ""
+    },
+    "cinema-03": {
+      videoSrc: "footages/cinema/SaveInta.com_AQP71RM4UVPuRz3aTnTDFHZJoFPyWz_VlteYVkGBXQUC5m4POqzvunaD0R_k23-nd-5M6jy3V_hmqyRGU_rXQhdsiNirJMin-u1wSd4.mp4",
+      posterSrc: "assets/thumbnails/clips/cinema-3.jpg",
+      externalUrl: ""
+    },
+    "cinema-04": {
+      videoSrc: "footages/cinema/SaveInta.com_AQPIJOKNN5yaP7941N7oT6IdftJG82vxLZG0E_WU13iHy6ukvlu11O4Pl3w_wjpuAknG9YY0klH0Nd_uQNVLh7dnuOaXarCDHtVdXnQ.mp4",
+      posterSrc: "assets/thumbnails/clips/cinema-4.jpg",
+      externalUrl: ""
+    },
+    "promo-01": {
+      videoSrc: "footages/promotional/lv_0_20260425092316.mp4",
+      posterSrc: "assets/thumbnails/clips/promotional-5.jpg",
+      externalUrl: ""
+    },
+    "promo-02": {
+      videoSrc: "footages/promotional/lv_0_20260425180622.mp4",
+      posterSrc: "assets/thumbnails/clips/promotional-6.jpg",
+      externalUrl: ""
+    },
+    "promo-03": {
+      videoSrc: "footages/promotional/lv_0_20260502070255.mp4",
+      posterSrc: "assets/thumbnails/clips/promotional-7.jpg",
+      externalUrl: ""
+    },
+    "promo-04": {
+      videoSrc: "footages/promotional/lv_0_20260504191101.mp4",
+      posterSrc: "assets/thumbnails/clips/promotional-8.jpg",
+      externalUrl: ""
+    },
+    "promo-05": {
+      videoSrc: "footages/promotional/lv_0_20260508164438.mp4",
+      posterSrc: "assets/thumbnails/clips/promotional-9.jpg",
+      externalUrl: ""
+    },
+    "promo-06": {
+      videoSrc: "footages/promotional/lv_0_20260509082201.mp4",
+      posterSrc: "assets/thumbnails/clips/promotional-10.jpg",
+      externalUrl: ""
+    },
+    "promo-07": {
+      videoSrc: "footages/promotional/lv_0_20260521164228.mp4",
+      posterSrc: "assets/thumbnails/clips/promotional-11.jpg",
+      externalUrl: ""
+    },
+    "promo-08": {
+      videoSrc: "footages/promotional/lv_0_20260521195553.mp4",
+      posterSrc: "assets/thumbnails/clips/promotional-12.jpg",
+      externalUrl: ""
+    },
+    "reels-01": {
+      videoSrc: "footages/reels/lv_0_20251012194435.mp4",
+      posterSrc: "assets/thumbnails/clips/reels-13.jpg",
+      externalUrl: ""
+    },
+    "reels-02": {
+      videoSrc: "footages/reels/lv_0_20251012195744 (1).mp4",
+      posterSrc: "assets/thumbnails/clips/reels-14.jpg",
+      externalUrl: ""
+    }
   };
 
-  // Real LinkedIn profile URL
   const LINKEDIN_URL = "https://www.linkedin.com/in/ragul-dravid-s-0b67512b1";
 
   const header = document.getElementById("site-header");
@@ -28,7 +90,7 @@
   const navLinks = document.querySelectorAll(".nav-link");
   const filterButtons = document.querySelectorAll(".filter-btn");
   const categoryGroups = document.querySelectorAll("[data-category-group]");
-  const projectCards = document.querySelectorAll("[data-project-id]");
+  const projectCards = Array.from(document.querySelectorAll("[data-project-id]"));
   const copyButtons = document.querySelectorAll(".copy-btn[data-copy]");
   const linkedinLink = document.getElementById("linkedin-link");
   const toast = document.getElementById("status-toast");
@@ -36,10 +98,20 @@
   const toastClose = document.getElementById("toast-close");
   const yearEl = document.getElementById("current-year");
 
+  const videoModal = document.getElementById("video-modal");
+  const modalPlayer = document.getElementById("modal-video-player");
+  const modalTitle = document.getElementById("modal-video-title");
+  const modalCategory = document.getElementById("modal-video-category");
+  const modalDesc = document.getElementById("modal-video-desc");
+  const modalCloseBtn = document.getElementById("modal-close-btn");
+  const modalPrevBtn = document.getElementById("modal-prev-btn");
+  const modalNextBtn = document.getElementById("modal-next-btn");
+
   let toastTimer = null;
+  let activeProjectIndex = -1;
 
   /* ------------------------------------------------------------------------
-     Utilities: Status Toast
+     Utilities: Status Toast & URL Check
      ------------------------------------------------------------------------ */
   function showToast(message) {
     if (!toast || !toastMessage) return;
@@ -56,6 +128,16 @@
 
   if (toastClose) {
     toastClose.addEventListener("click", hideToast);
+  }
+
+  function isValidHttpUrl(value) {
+    if (typeof value !== "string" || !value.trim()) return false;
+    try {
+      const parsed = new URL(value.trim());
+      return parsed.protocol === "https:" || parsed.protocol === "http:";
+    } catch {
+      return false;
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -137,51 +219,111 @@
   });
 
   /* ------------------------------------------------------------------------
-     Project Cards: External Link Behavior vs. Coming Soon State
+     Cinema Video Player Modal (Play Clips On Click)
      ------------------------------------------------------------------------ */
-  function isValidHttpUrl(value) {
-    if (typeof value !== "string" || !value.trim()) return false;
-    try {
-      const parsed = new URL(value.trim());
-      return parsed.protocol === "https:" || parsed.protocol === "http:";
-    } catch {
-      return false;
+  function stopAndResetPlayer() {
+    if (!modalPlayer) return;
+    modalPlayer.pause();
+    modalPlayer.removeAttribute("src");
+    modalPlayer.removeAttribute("poster");
+    modalPlayer.load();
+  }
+
+  function closeVideoModal() {
+    stopAndResetPlayer();
+    if (videoModal && videoModal.open) {
+      videoModal.close();
     }
   }
 
-  projectCards.forEach((card) => {
+  function openClipByIndex(index) {
+    if (!projectCards.length || !videoModal || !modalPlayer) return;
+    const normalized = (index + projectCards.length) % projectCards.length;
+    const card = projectCards[normalized];
     const projectId = card.getAttribute("data-project-id");
-    const configuredUrl = PROJECT_LINKS[projectId] || "";
-    const hasUrl = isValidHttpUrl(configuredUrl);
-    const badge = card.querySelector("[data-status-badge]");
+    const media = PROJECT_MEDIA[projectId];
+
+    if (!media || !media.videoSrc) return;
+
+    activeProjectIndex = normalized;
+    const titleEl = card.querySelector(".card-title");
+    const catEl = card.querySelector(".card-category");
+    const descEl = card.querySelector(".card-desc");
+
+    if (modalTitle) modalTitle.textContent = titleEl ? titleEl.textContent.trim() : "Video Cut";
+    if (modalCategory) modalCategory.textContent = catEl ? catEl.textContent.trim() : "";
+    if (modalDesc) modalDesc.textContent = descEl ? descEl.textContent.trim() : "";
+
+    modalPlayer.poster = encodeURI(media.posterSrc || "");
+    modalPlayer.src = encodeURI(media.videoSrc);
+
+    if (!videoModal.open) {
+      videoModal.showModal();
+    }
+
+    const playPromise = modalPlayer.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {
+        // User can press play directly using native controls if browser blocks unmuted playback
+      });
+    }
+  }
+
+  if (videoModal) {
+    if (modalCloseBtn) {
+      modalCloseBtn.addEventListener("click", closeVideoModal);
+    }
+
+    videoModal.addEventListener("close", stopAndResetPlayer);
+
+    videoModal.addEventListener("click", (event) => {
+      if (event.target === videoModal) {
+        closeVideoModal();
+      }
+    });
+
+    if (modalPrevBtn) {
+      modalPrevBtn.addEventListener("click", () => {
+        if (activeProjectIndex >= 0) openClipByIndex(activeProjectIndex - 1);
+      });
+    }
+
+    if (modalNextBtn) {
+      modalNextBtn.addEventListener("click", () => {
+        if (activeProjectIndex >= 0) openClipByIndex(activeProjectIndex + 1);
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Project Cards: Play Local Clip / External Link / Coming Soon
+     ------------------------------------------------------------------------ */
+  projectCards.forEach((card, index) => {
+    const projectId = card.getAttribute("data-project-id");
+    const media = PROJECT_MEDIA[projectId] || {};
+    const hasVideo = Boolean(media.videoSrc);
+    const hasUrl = isValidHttpUrl(media.externalUrl);
     const trigger = card.querySelector("[data-project-trigger]");
-    const actionLabel = trigger ? trigger.querySelector(".action-label") : null;
-    const actionIcon = trigger ? trigger.querySelector(".action-icon") : null;
     const titleEl = card.querySelector(".card-title");
     const titleText = titleEl ? titleEl.textContent.trim() : "Project";
 
-    if (hasUrl) {
-      card.classList.add("has-external-url");
-      if (badge) badge.textContent = "External Link";
-      if (actionLabel) actionLabel.textContent = "Watch Project";
-      if (actionIcon) actionIcon.innerHTML = "&#8599;";
-    }
-
-    const openProject = () => {
-      if (hasUrl) {
-        window.open(configuredUrl.trim(), "_blank", "noopener,noreferrer");
+    const activateCard = () => {
+      if (hasVideo) {
+        openClipByIndex(index);
+      } else if (hasUrl) {
+        window.open(media.externalUrl.trim(), "_blank", "noopener,noreferrer");
       } else {
-        showToast(`${titleText} — Coming Soon. External video link will be added once published.`);
+        showToast(`${titleText} — Coming Soon.`);
       }
     };
 
     card.addEventListener("click", (event) => {
       if (trigger && event.target.closest("[data-project-trigger]")) return;
-      openProject();
+      activateCard();
     });
 
     if (trigger) {
-      trigger.addEventListener("click", openProject);
+      trigger.addEventListener("click", activateCard);
     }
   });
 

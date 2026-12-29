@@ -793,6 +793,10 @@ button {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.project-grid--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .project-grid--reels {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -834,6 +838,33 @@ button {
   height: 100%;
   object-fit: cover;
   transition: transform 0.6s var(--ease-editorial), filter 0.4s ease;
+}
+
+.card-thumb--top {
+  object-position: center 18%;
+}
+
+.card-play-pill {
+  position: absolute;
+  left: 0.9rem;
+  bottom: 0.9rem;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background-color: rgba(17, 17, 17, 0.84);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 0.78rem;
+  padding-left: 2px;
+  transition: transform 0.3s var(--ease-editorial), background-color 0.25s ease, color 0.25s ease;
+}
+
+.project-card:hover .card-play-pill {
+  transform: scale(1.08);
+  background-color: var(--accent);
+  color: var(--bg-primary);
 }
 
 .project-card:hover .card-thumb {
@@ -924,7 +955,8 @@ button {
   color: var(--text-primary);
 }
 
-.project-card.has-external-url .card-action {
+.project-card.has-external-url .card-action,
+.project-card.is-playable .card-action {
   color: var(--accent);
 }
 
@@ -1358,6 +1390,133 @@ button {
 }
 
 /* ==========================================================================
+   Cinema Video Player Modal
+   ========================================================================== */
+.video-modal {
+  margin: auto;
+  padding: 0;
+  width: min(960px, calc(100vw - 2rem));
+  max-height: calc(100svh - 2rem);
+  background-color: #141414;
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.82);
+  overflow: hidden;
+}
+
+.video-modal::backdrop {
+  background-color: rgba(8, 8, 8, 0.86);
+  backdrop-filter: blur(8px);
+}
+
+.video-modal-shell {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100svh - 2rem);
+}
+
+.video-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.35rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.video-modal-category {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.video-modal-title {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.video-modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--text-primary);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.video-modal-close:hover {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.video-modal-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #090909;
+  padding: 0.75rem;
+  min-height: 240px;
+}
+
+.video-modal-player {
+  display: block;
+  max-width: 100%;
+  max-height: 66svh;
+  width: auto;
+  height: auto;
+  border-radius: 4px;
+  background-color: #000000;
+}
+
+.video-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1.35rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.video-modal-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  max-width: 56ch;
+}
+
+.video-modal-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.modal-nav-btn {
+  padding: 0.42rem 0.9rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.modal-nav-btn:hover {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+/* ==========================================================================
    Scroll Reveal & Toast
    ========================================================================== */
 .reveal {
@@ -1441,7 +1600,8 @@ button {
 
   .skills-grid,
   .experience-grid,
-  .tools-grid {
+  .tools-grid,
+  .project-grid--four {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1466,6 +1626,7 @@ button {
   }
 
   .project-grid--wide,
+  .project-grid--four,
   .project-grid--reels,
   .skills-grid,
   .skills-grid--four,
